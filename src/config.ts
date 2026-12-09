@@ -21,6 +21,14 @@ export const siteConfig = {
   },
   aboutMe: aboutStory.map(({ text }) => `<p>${text}</p>`).join(""),
   aboutStory,
+  aboutHighlights: [
+    { icon: "⚡", text: "6+ Years Experience", subtext: "More than 3 years in Germany" },
+  ],
+  industryAreas: [
+    { name: "Automotive", color: "#bb0a30" },
+    { name: "Energy & Renewables", color: "#56863F" },
+    { name: "Sustainability", color: "#619E7E" },
+  ],
   skills: [
     "Java", "C++", "Spring Boot", "Microservices", "DevOps", "CI/CD", "Docker", "Kubernetes",
     "REST APIs", "GitLab CI/CD", "Jenkins", "Spring Security", "PostgreSQL", "MongoDB",
@@ -64,6 +72,11 @@ export const siteConfig = {
     },
     machineLearning: [],
   },
+  technologyHighlights: [
+    { label: "Backend Engineering", color: "#1d4ed8" },
+    { label: "DevOps & Infrastructure", color: "#c2410c" },
+    { label: "Automotive Systems", color: "#0f766e" },
+  ],
   achievements: [
     "2nd Position – Smart Farming Hackathon 2025 - Innovationsagentur Rheinland-Pfalz",
     "Best Team Award - Smart Farming Hackathon 2024 – Fraunhofer IESE",

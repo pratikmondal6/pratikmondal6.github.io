@@ -35,8 +35,8 @@ import { siteConfig } from "../config";
       height="100%"
       stroke-width={0}></rect>
   </svg>
-  <div class="h-full mx-auto p-8 sm:p-12 md:p-16 flex items-center">
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 w-full items-center py-12 lg:py-20">
+  <div class="h-full mx-auto p-8 sm:p-12 md:p-16 flex items-center hero-content-wrapper">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 w-full items-center py-12 lg:py-20 hero-content-grid">
       <!-- Left Section - Text Content -->
       <div class="space-y-6 sm:space-y-8 md:space-y-10">
         <h2
@@ -63,12 +63,12 @@ import { siteConfig } from "../config";
       </div>
 
       <!-- Right Section - Floating Company Logos -->
-      <div class="relative h-96 lg:h-full min-h-[400px] animate-fade-in animation-delay-600">
-        <!-- Desktop: Floating Logo Container -->
-        <div class="hidden lg:block absolute inset-0">
+      <div class="relative h-96 lg:h-full min-h-[400px] animate-fade-in animation-delay-600 hero-logo-panel">
+        <!-- Desktop Logo Container -->
+        <div class="hidden lg:grid desktop-floating-stage">
           
           <!-- Porsche Informatik -->
-          <div class="absolute floating-logo" style="top: 46%; left: 20%; z-index: 30; animation-delay: 1.8s;">
+          <div class="floating-logo" style="top: 44%; left: 23%; z-index: 30; animation-delay: 1.8s;">
             <div class="group relative cursor-pointer" role="button" tabindex="0" aria-label="Porsche Informatik" onclick="scrollToExperience('porsche-informatik')" onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); scrollToExperience('porsche-informatik'); }">
               <div class="absolute inset-0 rounded-3xl blur-lg opacity-20 group-hover:opacity-35 transition-opacity duration-500 bg-gray-600">
               </div>
@@ -94,7 +94,7 @@ import { siteConfig } from "../config";
           </div>
 
           <!-- Fraunhofer-Gesellschaft -->
-          <div class="absolute floating-logo" style="top: 8%; left: 45%; z-index: 50; animation-delay: 6.1s;">
+          <div class="floating-logo" style="top: 8%; left: 44%; z-index: 50; animation-delay: 6.1s;">
             <div class="group relative cursor-pointer" role="button" tabindex="0" aria-label="Fraunhofer-Gesellschaft" onclick="scrollToExperience('fraunhofer-iese')" onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); scrollToExperience('fraunhofer-iese'); }">
               <div class="absolute inset-0 rounded-3xl blur-lg opacity-25 group-hover:opacity-40 transition-opacity duration-500"
                    style="background-color: #619E7E">
@@ -121,8 +121,8 @@ import { siteConfig } from "../config";
             </div>
           </div>
 
-          <!-- Greenable GmbH - Middle Right (swapped position with Hackathon) -->
-          <div class="absolute floating-logo" style="top: 18%; right: 4%; animation-delay: 1s;">
+          <!-- Greenable GmbH -->
+          <div class="floating-logo" style="top: 18%; right: 12%; animation-delay: 1s;">
             <div class="group relative cursor-pointer" role="button" tabindex="0" aria-label="Greenable GmbH" onclick="scrollToExperience('greenable')" onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); scrollToExperience('greenable'); }">
               <div class="absolute inset-0 rounded-3xl blur-lg opacity-20 group-hover:opacity-35 transition-opacity duration-500"
                    style="background-color: #56863F">
@@ -150,8 +150,8 @@ import { siteConfig } from "../config";
             </div>
           </div>
 
-          <!-- BRAC IT - Middle Left (swapped with Fraunhofer) -->
-          <div class="absolute floating-logo" style="top: 62%; left: 45%; animation-delay: 0s;">
+          <!-- BRAC IT -->
+          <div class="floating-logo" style="top: 56%; left: 44%; animation-delay: 0s;">
             <div class="group relative cursor-pointer" role="button" tabindex="0" aria-label="BRAC IT" onclick="scrollToExperience('brac-it')" onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); scrollToExperience('brac-it'); }">
               <div class="absolute inset-0 rounded-3xl blur-lg opacity-20 group-hover:opacity-35 transition-opacity duration-500"
                    style="background-color: #0A2D59">
@@ -180,7 +180,7 @@ import { siteConfig } from "../config";
           </div>
 
           <!-- AUDI AG -->
-          <div class="absolute floating-logo" style="top: 18%; left: calc(45% - 13.25rem); z-index: 31; animation-delay: 4.5s;">
+          <div class="floating-logo" style="top: 18%; left: calc(44% - 13.25rem); z-index: 31; animation-delay: 4.5s;">
             <div class="group relative cursor-pointer" role="button" tabindex="0" aria-label="AUDI AG — Forward Deployed Engineer Intern" onclick="scrollToExperience('audi')" onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); scrollToExperience('audi'); }">
               <div class="absolute inset-0 rounded-3xl bg-[#bb0a30] blur-lg opacity-20 transition-opacity duration-500 group-hover:opacity-35"></div>
               <div class="relative rounded-3xl border border-[#bb0a30]/25 bg-white/80 p-4 shadow-xl backdrop-blur-lg transition-all duration-500 hover:-translate-y-2 hover:scale-110 hover:shadow-2xl">
@@ -212,8 +212,8 @@ import { siteConfig } from "../config";
           <div class="absolute top-[45%] right-[25%] w-2 h-2 bg-pink-400/20 rounded-full floating-particle" style="animation-delay: 5.5s;"></div>
           <div class="absolute top-[18%] left-[20%] w-1 h-1 bg-cyan-400/30 rounded-full floating-particle" style="animation-delay: 3.2s;"></div>
           
-          <!-- Hackathon Winner - Swapped to Greenable's former spot -->
-          <div class="absolute floating-logo" style="top: 42%; right: 10%; z-index: 10; animation-delay: 3.2s;">
+          <!-- Hackathon Winner -->
+          <div class="floating-logo" style="top: 50%; right: 15%; z-index: 10; animation-delay: 3.2s;">
             <div class="group relative cursor-pointer" role="button" tabindex="0" aria-label="Hackathon Winner" onclick="document.getElementById('achievements')?.scrollIntoView({ behavior: 'smooth', block: 'start' })" onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); document.getElementById('achievements')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }">
         <div class="absolute inset-0 rounded-3xl blur-lg opacity-20 group-hover:opacity-35 transition-opacity duration-500"
           style={`background-color: ${siteConfig.accentColor}`}>
@@ -404,6 +404,60 @@ import { siteConfig } from "../config";
   </div>
 
   <style>
+    @media (min-width: 1024px) and (max-width: 1439px) {
+      #hero {
+        height: auto;
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+      }
+
+      #hero .hero-content-wrapper {
+        height: auto;
+      }
+
+      #hero .hero-content-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+      }
+
+      #hero .hero-logo-panel {
+        height: auto;
+      }
+
+      .desktop-floating-stage {
+        grid-template-columns: repeat(3, max-content);
+        justify-content: center;
+        justify-items: center;
+        align-content: center;
+        gap: 2rem;
+        min-height: 400px;
+      }
+
+      .desktop-floating-stage > .floating-logo {
+        position: relative;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+      }
+
+      .desktop-floating-stage > .floating-particle {
+        display: none;
+      }
+    }
+
+    @media (min-width: 1440px) {
+      .desktop-floating-stage {
+        display: block;
+        position: absolute;
+        inset: 0;
+      }
+
+      .desktop-floating-stage > .floating-logo {
+        position: absolute;
+      }
+    }
+
     /* Dynamic flying animations - enhanced movement and rotation */
     @keyframes flyingLogoA {
       0%, 100% { 

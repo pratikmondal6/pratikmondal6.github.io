@@ -1,12 +1,7 @@
 ---
 import { siteConfig } from "../config";
 
-// Extract key highlights from the about text
-const highlights = [
-  { icon: "⚡", text: "6+ Years Experience", subtext: "More than 3 years in Germany" },
-  { icon: "🏆", text: "2 Hackathon Awards", subtext: "Including 2nd Place in 2025" }
-];
-
+const highlights = siteConfig.aboutHighlights;
 const story = siteConfig.aboutStory;
 ---
 
@@ -42,6 +37,20 @@ const story = siteConfig.aboutStory;
                 <div class="text-xs sm:text-sm text-gray-600">
                   {highlight.subtext}
                 </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          {siteConfig.industryAreas.map((area) => (
+            <div
+              class="group cursor-default rounded-full border border-gray-200 bg-white/60 px-4 py-2 text-sm font-medium text-gray-700 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:bg-white hover:shadow-md"
+              style={`border-color: ${area.color}30`}
+            >
+              <div class="flex items-center gap-2">
+                <div class="h-2 w-2 rounded-full" style={`background-color: ${area.color}`} />
+                <span>{area.name}</span>
               </div>
             </div>
           ))}
