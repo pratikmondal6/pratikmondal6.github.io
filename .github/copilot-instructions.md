@@ -80,4 +80,4 @@ npm run preview  # Preview production build
 - **Browser caching** - use Ctrl+F5 for hard refresh when changes don't appear
 
 ## Project Context
-This specific instance is customized for **Pratik Mondal** (Java & DevOps Engineer) with extended sections beyond the original template. When making changes, preserve the professional technical focus and detailed skill categorization patterns already established.
+This specific instance is customized for **Pratik Mondal** (Software Engineer | Backend, DevOps & Automotive Systems) with extended sections beyond the original template. When making changes, preserve the professional technical focus and detailed skill categorization patterns already established.

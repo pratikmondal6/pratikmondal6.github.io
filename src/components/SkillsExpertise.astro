@@ -2,12 +2,76 @@
 import { siteConfig } from "../config";
 
 const { skillsAndExpertise } = siteConfig;
+const skillPalettes = {
+  blue: { background: "#eff6ff", text: "#1d4ed8", border: "#bfdbfe" },
+  emerald: { background: "#ecfdf5", text: "#047857", border: "#a7f3d0" },
+  purple: { background: "#faf5ff", text: "#7e22ce", border: "#e9d5ff" },
+  orange: { background: "#fff7ed", text: "#c2410c", border: "#fed7aa" },
+  teal: { background: "#f0fdfa", text: "#0f766e", border: "#99f6e4" },
+  pink: { background: "#fdf2f8", text: "#be185d", border: "#fbcfe8" },
+  indigo: { background: "#eef2ff", text: "#4338ca", border: "#c7d2fe" },
+};
+const skillSections = [
+  {
+    title: "Backend Engineering",
+    palette: "blue",
+    groups: [
+      { title: "Languages", skills: skillsAndExpertise.backendEngineering.languages, palette: "blue" },
+      { title: "Frameworks", skills: skillsAndExpertise.backendEngineering.frameworks, palette: "emerald" },
+      { title: "APIs & Messaging", skills: [...skillsAndExpertise.backendEngineering.apis, ...skillsAndExpertise.backendEngineering.messaging], palette: "purple" },
+    ],
+  },
+  {
+    title: "DevOps & Infrastructure",
+    palette: "orange",
+    groups: [
+      { title: "CI/CD", skills: skillsAndExpertise.devOpsInfrastructure.ciCd, palette: "orange" },
+      { title: "Containers", skills: skillsAndExpertise.devOpsInfrastructure.containers, palette: "orange" },
+      { title: "Cloud & Platforms", skills: [...skillsAndExpertise.devOpsInfrastructure.cloud, ...skillsAndExpertise.devOpsInfrastructure.platforms], palette: "orange" },
+    ],
+  },
+  {
+    title: "Automotive Engineering",
+    palette: "teal",
+    groups: [
+      { title: "Simulation", skills: skillsAndExpertise.automotiveEngineering.simulation, palette: "teal" },
+      { title: "HMI & Eye Tracking", skills: [...skillsAndExpertise.automotiveEngineering.hmi, ...skillsAndExpertise.automotiveEngineering.eyeTracking], palette: "pink" },
+      { title: "Driver Assistance", skills: skillsAndExpertise.automotiveEngineering.driverAssistance, palette: "purple" },
+    ],
+  },
+  {
+    title: "Connectivity & Observability",
+    palette: "indigo",
+    groups: [
+      { title: "Messaging & Connectivity", skills: skillsAndExpertise.connectivityObservability.eventStreaming, palette: "purple" },
+      { title: "Search & Logs", skills: skillsAndExpertise.connectivityObservability.elasticsearch, palette: "indigo" },
+      { title: "Monitoring & Tracing", skills: [...skillsAndExpertise.connectivityObservability.monitoring, ...skillsAndExpertise.connectivityObservability.tracing], palette: "teal" },
+    ],
+  },
+  {
+    title: "Data & Frontend",
+    palette: "teal",
+    groups: [
+      { title: "Databases", skills: skillsAndExpertise.dataFrontend.databases, palette: "teal" },
+      { title: "Frontend", skills: skillsAndExpertise.dataFrontend.frontend, palette: "pink" },
+    ],
+  },
+  {
+    title: "Engineering Practices",
+    palette: "indigo",
+    groups: [
+      { title: "Testing", skills: skillsAndExpertise.engineeringPractices.testing, palette: "indigo" },
+      { title: "Development Tools", skills: skillsAndExpertise.engineeringPractices.tools, palette: "indigo" },
+      { title: "Agile & PM", skills: skillsAndExpertise.engineeringPractices.methodologies, palette: "indigo" },
+    ],
+  },
+];
 ---
 
 <section id="skillsandexpertise" class="p-8 sm:p-12 md:p-16 lg:p-24 bg-gray-50">
   <div>
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
-      <div class="lg:col-span-4">
+    <div class="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-16">
+      <div class="flex flex-col justify-center lg:col-span-4">
         <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900">
           Technical Skills
         </h2>
@@ -16,169 +80,57 @@ const { skillsAndExpertise } = siteConfig;
           style={`background-color: ${siteConfig.accentColor}`}
         />
         
-        <!-- Technical domain pills -->
-        <div class="mt-6 flex flex-wrap gap-3">
-          <div class="group px-4 py-2 bg-white/60 backdrop-blur-sm border border-gray-200 rounded-full text-sm font-medium text-gray-700 transition-all duration-300 hover:bg-white hover:shadow-md hover:scale-105 cursor-default"
-               style="border-color: #3b82f630">
-            <div class="flex items-center gap-2">
-              <div class="w-2 h-2 rounded-full bg-blue-500"></div>
-              <span>Backend Engineering</span>
-            </div>
-          </div>
-          
-          <div class="group px-4 py-2 bg-white/60 backdrop-blur-sm border border-gray-200 rounded-full text-sm font-medium text-gray-700 transition-all duration-300 hover:bg-white hover:shadow-md hover:scale-105 cursor-default"
-               style="border-color: #10b98130">
-            <div class="flex items-center gap-2">
-              <div class="w-2 h-2 rounded-full bg-emerald-500"></div>
-              <span>DevOps</span>
-            </div>
-          </div>
-          
-          <div class="group px-4 py-2 bg-white/60 backdrop-blur-sm border border-gray-200 rounded-full text-sm font-medium text-gray-700 transition-all duration-300 hover:bg-white hover:shadow-md hover:scale-105 cursor-default"
-               style="border-color: #8b5cf630">
-            <div class="flex items-center gap-2">
-              <div class="w-2 h-2 rounded-full bg-violet-500"></div>
-              <span>Cloud & ML</span>
-            </div>
-          </div>
-        </div>
       </div>
 
       <div class="lg:col-span-8">
-        <div class="space-y-6">
-          
-          {/* Core Technologies */}
-          <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
-            <h3 class="text-lg font-bold mb-4 text-gray-900 flex items-center">
-              <span class="w-2 h-2 rounded-full mr-3" style={`background-color: ${siteConfig.accentColor}`}></span>
-              Core Technologies
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <h4 class="text-sm font-semibold mb-3 text-gray-700">Programming Languages</h4>
-                <div class="flex flex-wrap gap-2">
-                  {skillsAndExpertise.programmingLanguages.map((skill) => (
-                    <span class="bg-blue-50 text-blue-700 px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-blue-100 transition-colors duration-300 border border-blue-200">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <h4 class="text-sm font-semibold mb-3 text-gray-700">Frameworks</h4>
-                <div class="flex flex-wrap gap-2">
-                  {skillsAndExpertise.frameworks.map((skill) => (
-                    <span class="bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-emerald-100 transition-colors duration-300 border border-emerald-200">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2">
+          {skillSections.map((section) => {
+            const sectionPalette = skillPalettes[section.palette];
+            const skillCount = section.groups.reduce(
+              (total, group) => total + group.skills.length,
+              0,
+            );
 
-          {/* Backend & Infrastructure */}
-          <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
-            <h3 class="text-lg font-bold mb-4 text-gray-900 flex items-center">
-              <span class="w-2 h-2 rounded-full mr-3" style={`background-color: ${siteConfig.accentColor}`}></span>
-              Backend & Infrastructure
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <h4 class="text-sm font-semibold mb-3 text-gray-700">Backend & APIs</h4>
-                <div class="flex flex-wrap gap-2">
-                  {skillsAndExpertise.backendAPIs.map((skill) => (
-                    <span class="bg-purple-50 text-purple-700 px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-purple-100 transition-colors duration-300 border border-purple-200">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <h4 class="text-sm font-semibold mb-3 text-gray-700">DevOps & Cloud</h4>
-                <div class="flex flex-wrap gap-2">
-                  {skillsAndExpertise.devOps.map((skill) => (
-                    <span class="bg-orange-50 text-orange-700 px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-orange-100 transition-colors duration-300 border border-orange-200">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Data & Frontend */}
-          <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
-            <h3 class="text-lg font-bold mb-4 text-gray-900 flex items-center">
-              <span class="w-2 h-2 rounded-full mr-3" style={`background-color: ${siteConfig.accentColor}`}></span>
-              Data & User Interface
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <h4 class="text-sm font-semibold mb-3 text-gray-700">Databases</h4>
-                <div class="flex flex-wrap gap-2">
-                  {skillsAndExpertise.databases.map((skill) => (
-                    <span class="bg-teal-50 text-teal-700 px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-teal-100 transition-colors duration-300 border border-teal-200">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <h4 class="text-sm font-semibold mb-3 text-gray-700">Frontend</h4>
-                <div class="flex flex-wrap gap-2">
-                  {skillsAndExpertise.frontend.map((skill) => (
-                    <span class="bg-pink-50 text-pink-700 px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-pink-100 transition-colors duration-300 border border-pink-200">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Tools & Methodologies */}
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
-              <h4 class="text-lg font-bold mb-4 text-gray-900 flex items-center">
-                Development & Testing
-              </h4>
-              <div class="flex flex-wrap gap-2">
-                {skillsAndExpertise.tools.map((skill) => (
-                  <span class="bg-indigo-50 text-indigo-700 px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-indigo-100 transition-colors duration-300 border border-indigo-200">
-                    {skill}
+            return (
+              <article class="rounded-2xl border border-gray-100 bg-white p-4 shadow-lg transition-all duration-300 hover:shadow-xl">
+                <header class="flex items-center justify-between gap-3">
+                  <h3 class="flex items-center text-base font-bold text-gray-900">
+                    <span class="mr-3 h-2 w-2 shrink-0 rounded-full" style={`background-color: ${siteConfig.accentColor}`}></span>
+                    {section.title}
+                  </h3>
+                  <span
+                    class="shrink-0 rounded-full border px-2 py-0.5 text-xs font-semibold"
+                    style={`border-color: ${sectionPalette.border}; background-color: ${sectionPalette.background}; color: ${sectionPalette.text}`}
+                  >
+                    {skillCount}
                   </span>
-                ))}
-              </div>
-            </div>
+                </header>
+                <div class="mt-3 space-y-2">
+                  {section.groups.map((group) => {
+                    const palette = skillPalettes[group.palette];
 
-            <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
-              <h4 class="text-lg font-bold mb-4 text-gray-900 flex items-center">
-                AI & Data
-              </h4>
-              <div class="flex flex-wrap gap-2">
-                {skillsAndExpertise.machineLearning.map((skill) => (
-                  <span class="bg-indigo-50 text-indigo-700 px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-indigo-100 transition-colors duration-300 border border-indigo-200">
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
-              <h4 class="text-lg font-bold mb-4 text-gray-900 flex items-center">
-                Engineering Practices
-              </h4>
-              <div class="flex flex-wrap gap-2">
-                {skillsAndExpertise.methodologies.map((skill) => (
-                  <span class="bg-indigo-50 text-indigo-700 px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-indigo-100 transition-colors duration-300 border border-indigo-200">
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-
+                    return group.skills.length > 0 && (
+                      <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                        <h4 class="shrink-0 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                          {group.title}
+                        </h4>
+                        <ul class="flex flex-wrap gap-1">
+                          {group.skills.map((skill) => (
+                            <li
+                              class="rounded-md border px-2 py-0.5 text-xs font-medium leading-tight"
+                              style={`border-color: ${palette.border}; background-color: ${palette.background}; color: ${palette.text}`}
+                            >
+                              {skill}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    );
+                  })}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </div>

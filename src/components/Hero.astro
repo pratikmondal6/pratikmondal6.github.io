@@ -4,7 +4,7 @@ import { siteConfig } from "../config";
 
 <div
   id="hero"
-  class="relative isolate overflow-hidden bg-white py-24 md:h-screen"
+  class="relative isolate overflow-hidden bg-white py-12 md:h-screen md:py-0"
   style={`--accent-color: ${siteConfig.accentColor}`}
 >
   <!-- Gradient overlay -->
@@ -35,14 +35,14 @@ import { siteConfig } from "../config";
       height="100%"
       stroke-width={0}></rect>
   </svg>
-  <div class="h-full mx-auto p-8 sm:p-12 md:p-24 flex items-center">
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 w-full items-center py-20 lg:py-40">
+  <div class="h-full mx-auto p-8 sm:p-12 md:p-16 flex items-center">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 w-full items-center py-12 lg:py-20">
       <!-- Left Section - Text Content -->
       <div class="space-y-6 sm:space-y-8 md:space-y-10">
         <h2
           class="text-pretty text-xl sm:text-2xl md:text-5xl font-bold tracking-tight text-gray-700 animate-fade-in"
         >
-          Hello! 👋
+          Hello!
         </h2>
         <h1
           class="text-pretty text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-gray-800 animate-fade-in animation-delay-200 whitespace-nowrap"
@@ -54,22 +54,21 @@ import { siteConfig } from "../config";
         
         <!-- Clean Professional Title -->
         <div class="animate-fade-in animation-delay-400">
-          <div class="inline-flex items-center gap-3 px-4 py-2 bg-white/60 backdrop-blur-md rounded-lg border border-white/40 shadow-lg">
-            <span class="text-lg sm:text-xl md:text-2xl font-bold text-gray-800">
+          <div class="inline-flex max-w-full items-center gap-2 rounded-lg border border-white/40 bg-white/60 px-2 py-1 shadow-lg backdrop-blur-md sm:gap-3 sm:px-4 sm:py-2">
+            <span class="whitespace-nowrap text-[clamp(0.4rem,1.1vw,1rem)] font-bold text-gray-800">
               {siteConfig.title}
             </span>
           </div>
-          <p class="mt-3 text-sm sm:text-base font-semibold tracking-wide text-gray-600">Java · Spring Boot · Backend · DevOps</p>
         </div>
       </div>
 
       <!-- Right Section - Floating Company Logos -->
       <div class="relative h-96 lg:h-full min-h-[400px] animate-fade-in animation-delay-600">
         <!-- Desktop: Floating Logo Container -->
-        <div class="hidden lg:block absolute inset-0 overflow-hidden">
+        <div class="hidden lg:block absolute inset-0">
           
-          <!-- Porsche Informatik - Bottom Center (Aligned with Fraunhofer) -->
-          <div class="absolute floating-logo" style="top: 62%; left: 45%; z-index: 30; animation-delay: 1.8s;">
+          <!-- Porsche Informatik -->
+          <div class="absolute floating-logo" style="top: 46%; left: 20%; z-index: 30; animation-delay: 1.8s;">
             <div class="group relative cursor-pointer" role="button" tabindex="0" aria-label="Porsche Informatik" onclick="scrollToExperience('porsche-informatik')" onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); scrollToExperience('porsche-informatik'); }">
               <div class="absolute inset-0 rounded-3xl blur-lg opacity-20 group-hover:opacity-35 transition-opacity duration-500 bg-gray-600">
               </div>
@@ -77,7 +76,7 @@ import { siteConfig } from "../config";
                 <img 
                   src="/logos/porsche_informatik_logo.jpg" 
                   alt="Porsche Informatik" 
-                  class="h-18 sm:h-20 md:h-22 lg:h-24 xl:h-26 w-auto object-contain transition-all duration-500"
+                  class="h-16 sm:h-18 md:h-20 lg:h-22 xl:h-24 w-auto object-contain transition-all duration-500"
                   loading="lazy"
                 />
                 
@@ -85,7 +84,7 @@ import { siteConfig } from "../config";
                 <div class="absolute -top-16 left-1/2 transform -translate-x-1/2 bg-white/90 backdrop-blur-lg text-gray-800 px-4 py-3 rounded-xl text-sm font-medium opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none whitespace-nowrap z-70 border border-white/40 shadow-lg">
                   <div class="text-center">
                     <div class="font-semibold text-gray-700">Porsche Informatik</div>
-                    <div class="text-xs text-gray-600">Oct 2025 – Dec 2025</div>
+                    <div class="text-xs text-gray-600">Sep 2025 – Dec 2025</div>
                   </div>
                   <!-- Tooltip Arrow -->
                   <div class="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-white"></div>
@@ -94,9 +93,9 @@ import { siteConfig } from "../config";
             </div>
           </div>
 
-          <!-- Fraunhofer IEE - Upper Middle (swapped with BRAC IT) -->
-          <div class="absolute floating-logo" style="top: 35%; left: 15%; animation-delay: 6.1s;">
-            <div class="group relative cursor-pointer" role="button" tabindex="0" aria-label="Fraunhofer IEE" onclick="scrollToExperience('fraunhofer-iee')" onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); scrollToExperience('fraunhofer-iee'); }">
+          <!-- Fraunhofer-Gesellschaft -->
+          <div class="absolute floating-logo" style="top: 8%; left: 45%; z-index: 50; animation-delay: 6.1s;">
+            <div class="group relative cursor-pointer" role="button" tabindex="0" aria-label="Fraunhofer-Gesellschaft" onclick="scrollToExperience('fraunhofer-iese')" onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); scrollToExperience('fraunhofer-iese'); }">
               <div class="absolute inset-0 rounded-3xl blur-lg opacity-25 group-hover:opacity-40 transition-opacity duration-500"
                    style="background-color: #619E7E">
               </div>
@@ -108,18 +107,12 @@ import { siteConfig } from "../config";
                   class="h-16 sm:h-18 md:h-20 lg:h-22 xl:h-24 w-auto object-contain transition-all duration-500"
                   loading="lazy"
                 />
-                <!-- Active Badge -->
-                <div class="absolute -top-2 -right-2 w-6 h-6 rounded-full flex items-center justify-center"
-                     style="background-color: #619E7E">
-                  <div class="w-2.5 h-2.5 bg-white rounded-full"></div>
-                </div>
-                
                 <!-- Hover Tooltip -->
                 <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-white/90 backdrop-blur-lg text-gray-800 px-4 py-3 rounded-xl text-sm font-medium opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none whitespace-nowrap z-40 border shadow-lg"
                      style="border-color: #619E7E40; box-shadow: 0 8px 25px rgba(97, 158, 126, 0.15);">
                   <div class="text-center">
                     <div class="font-semibold" style="color: #619E7E;">Fraunhofer-Gesellschaft</div>
-                    <div class="text-xs text-gray-600">Jul 2024 – Present</div>
+                    <div class="text-xs text-gray-600">Jun 2024 – Dec 2026</div>
                   </div>
                   <!-- Tooltip Arrow -->
                   <div class="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-white"></div>
@@ -158,7 +151,7 @@ import { siteConfig } from "../config";
           </div>
 
           <!-- BRAC IT - Middle Left (swapped with Fraunhofer) -->
-          <div class="absolute floating-logo" style="top: 8%; left: 45%; animation-delay: 0s;">
+          <div class="absolute floating-logo" style="top: 62%; left: 45%; animation-delay: 0s;">
             <div class="group relative cursor-pointer" role="button" tabindex="0" aria-label="BRAC IT" onclick="scrollToExperience('brac-it')" onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); scrollToExperience('brac-it'); }">
               <div class="absolute inset-0 rounded-3xl blur-lg opacity-20 group-hover:opacity-35 transition-opacity duration-500"
                    style="background-color: #0A2D59">
@@ -186,6 +179,31 @@ import { siteConfig } from "../config";
             </div>
           </div>
 
+          <!-- AUDI AG -->
+          <div class="absolute floating-logo" style="top: 18%; left: calc(45% - 13.25rem); z-index: 31; animation-delay: 4.5s;">
+            <div class="group relative cursor-pointer" role="button" tabindex="0" aria-label="AUDI AG — Forward Deployed Engineer Intern" onclick="scrollToExperience('audi')" onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); scrollToExperience('audi'); }">
+              <div class="absolute inset-0 rounded-3xl bg-[#bb0a30] blur-lg opacity-20 transition-opacity duration-500 group-hover:opacity-35"></div>
+              <div class="relative rounded-3xl border border-[#bb0a30]/25 bg-white/80 p-4 shadow-xl backdrop-blur-lg transition-all duration-500 hover:-translate-y-2 hover:scale-110 hover:shadow-2xl">
+                <img
+                  src="/logos/audi-logo.svg"
+                  alt="Audi rings logo"
+                  class="h-16 w-44 object-contain"
+                  loading="lazy"
+                />
+                <div class="absolute -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#bb0a30]" aria-label="Current role">
+                  <div class="h-2.5 w-2.5 rounded-full bg-white"></div>
+                </div>
+                <div class="pointer-events-none absolute -top-20 left-1/2 z-40 -translate-x-1/2 whitespace-nowrap rounded-xl border border-[#bb0a30]/25 bg-white/95 px-4 py-3 text-sm font-medium text-gray-800 opacity-0 shadow-lg transition-all duration-300 group-hover:opacity-100">
+                  <div class="text-center">
+                    <div class="font-semibold text-[#bb0a30]">AUDI AG</div>
+                    <div class="text-xs text-gray-700">Forward Deployed Engineer (Intern)</div>
+                    <div class="text-xs text-gray-600">Dec 2026 – Present</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- Enhanced Flying Particles for Dynamic Depth -->
           <div class="absolute top-[15%] left-[38%] w-2 h-2 bg-blue-400/30 rounded-full floating-particle" style="animation-delay: 2.4s;"></div>
           <div class="absolute top-[32%] right-[45%] w-3 h-3 bg-green-400/25 rounded-full floating-particle" style="animation-delay: 4.7s;"></div>
@@ -200,15 +218,15 @@ import { siteConfig } from "../config";
         <div class="absolute inset-0 rounded-3xl blur-lg opacity-20 group-hover:opacity-35 transition-opacity duration-500"
           style={`background-color: ${siteConfig.accentColor}`}>
               </div>
-              <div class="relative bg-white/70 backdrop-blur-lg rounded-3xl p-6 sm:p-7 md:p-8 border shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-110 hover:-translate-y-2 flex items-center justify-center"
+              <div class="relative bg-white/70 backdrop-blur-lg rounded-2xl p-4 sm:p-5 border shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-105 hover:-translate-y-1 flex items-center justify-center"
                    style={`border-color: ${siteConfig.accentColor}40; box-shadow: 0 10px 30px ${siteConfig.accentColor}1E, 0 6px 15px ${siteConfig.accentColor}0F`}>
-                <div class="h-18 sm:h-20 md:h-22 lg:h-24 xl:h-26 w-auto flex items-center justify-center">
+                <div class="h-14 sm:h-16 md:h-18 lg:h-20 xl:h-22 w-auto flex items-center justify-center">
                   <div class="text-center">
-         <div class="hack-number text-4xl sm:text-5xl md:text-6xl font-extrabold leading-none tracking-tight bg-clip-text text-transparent drop-shadow transform transition-all duration-300"
+         <div class="hack-number text-3xl sm:text-4xl md:text-5xl font-extrabold leading-none tracking-tight bg-clip-text text-transparent drop-shadow transform transition-all duration-300"
            style={`background-image: linear-gradient(90deg, ${siteConfig.accentColor}, #7c3aed); text-shadow: 0 6px 18px ${siteConfig.accentColor}33; filter: drop-shadow(0 6px 18px ${siteConfig.accentColor}44);`}>2</div>
                     <div class="hack-sub mt-1">
-                      <div class="text-lg sm:text-xl font-semibold tracking-wide text-gray-800">Hackathon</div>
-          <div class="winner-text text-sm sm:text-base mt-0 font-semibold bg-clip-text text-transparent whitespace-nowrap">2 Awards</div>
+                      <div class="text-base sm:text-lg font-semibold tracking-wide text-gray-800">Hackathon</div>
+          <div class="winner-text text-xs sm:text-sm mt-0 font-semibold bg-clip-text text-transparent whitespace-nowrap">2 Awards</div>
                     </div>
                   </div>
                 </div>
@@ -229,9 +247,27 @@ import { siteConfig } from "../config";
 
         <!-- Mobile/Tablet: Grid Layout -->
         <div class="lg:hidden grid grid-cols-2 gap-10 p-8 h-full items-center justify-items-center">
-          <!-- Fraunhofer IEE -->
+          <!-- AUDI AG -->
           <div class="floating-logo mobile-logo" style="animation-delay: 0s;">
-            <div class="group relative cursor-pointer" role="button" tabindex="0" aria-label="Fraunhofer IEE" onclick="scrollToExperience('fraunhofer-iee')" onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); scrollToExperience('fraunhofer-iee'); }">
+            <div class="group relative cursor-pointer" role="button" tabindex="0" aria-label="AUDI AG — Forward Deployed Engineer Intern" onclick="scrollToExperience('audi')" onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); scrollToExperience('audi'); }">
+              <div class="absolute inset-0 rounded-3xl bg-[#bb0a30] blur-lg opacity-20 transition-opacity duration-500 group-hover:opacity-35"></div>
+              <div class="relative rounded-3xl border border-[#bb0a30]/25 bg-white/80 p-3 shadow-xl backdrop-blur-lg transition-all duration-500 hover:-translate-y-2 hover:scale-110 hover:shadow-2xl sm:p-4">
+                <img
+                  src="/logos/audi-logo.svg"
+                  alt="Audi rings logo"
+                  class="h-9 w-28 object-contain sm:h-11 sm:w-32"
+                  loading="lazy"
+                />
+                <div class="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#bb0a30]" aria-label="Current role">
+                  <div class="h-2 w-2 rounded-full bg-white"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fraunhofer IEE -->
+          <div class="floating-logo mobile-logo" style="animation-delay: 0.7s;">
+            <div class="group relative cursor-pointer" role="button" tabindex="0" aria-label="Fraunhofer-Gesellschaft" onclick="scrollToExperience('fraunhofer-iese')" onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); scrollToExperience('fraunhofer-iese'); }">
               <div class="absolute inset-0 rounded-3xl blur-lg opacity-25 group-hover:opacity-40 transition-opacity duration-500"
                    style="background-color: #619E7E">
               </div>
@@ -243,17 +279,12 @@ import { siteConfig } from "../config";
                   class="h-14 sm:h-16 w-auto object-contain transition-all duration-500"
                   loading="lazy"
                 />
-                <!-- Active Badge -->
-                <div class="absolute -top-2 -right-2 w-5 h-5 rounded-full flex items-center justify-center"
-                     style="background-color: #619E7E">
-                  <div class="w-2 h-2 bg-white rounded-full"></div>
-                </div>
               </div>
             </div>
           </div>
 
           <!-- Greenable GmbH -->
-          <div class="floating-logo mobile-logo" style="animation-delay: 0.7s;">
+          <div class="floating-logo mobile-logo" style="animation-delay: 1.4s;">
             <div class="group relative cursor-pointer" role="button" tabindex="0" aria-label="Greenable GmbH" onclick="scrollToExperience('greenable')" onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); scrollToExperience('greenable'); }">
               <div class="absolute inset-0 rounded-3xl blur-lg opacity-20 group-hover:opacity-35 transition-opacity duration-500"
                    style="background-color: #56863F">
@@ -271,7 +302,7 @@ import { siteConfig } from "../config";
           </div>
 
           <!-- BRAC IT -->
-          <div class="floating-logo mobile-logo" style="animation-delay: 1.4s;">
+          <div class="floating-logo mobile-logo" style="animation-delay: 2.1s;">
             <div class="group relative cursor-pointer" role="button" tabindex="0" aria-label="BRAC IT" onclick="scrollToExperience('brac-it')" onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); scrollToExperience('brac-it'); }">
               <div class="absolute inset-0 rounded-3xl blur-lg opacity-20 group-hover:opacity-35 transition-opacity duration-500"
                    style="background-color: #0A2D59">
@@ -289,7 +320,7 @@ import { siteConfig } from "../config";
           </div>
 
           <!-- Porsche Informatik -->
-          <div class="floating-logo mobile-logo" style="z-index: 30; animation-delay: 2.1s;">
+          <div class="floating-logo mobile-logo" style="z-index: 30; animation-delay: 2.8s;">
             <div class="group relative cursor-pointer" role="button" tabindex="0" aria-label="Porsche Informatik" onclick="scrollToExperience('porsche-informatik')" onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); scrollToExperience('porsche-informatik'); }">
               <div class="absolute inset-0 rounded-3xl blur-lg opacity-20 group-hover:opacity-35 transition-opacity duration-500 bg-gray-600">
               </div>
@@ -297,7 +328,7 @@ import { siteConfig } from "../config";
                 <img 
                   src="/logos/porsche_informatik_logo.jpg" 
                   alt="Porsche Informatik" 
-                  class="h-16 sm:h-18 w-auto object-contain transition-all duration-500"
+                  class="h-14 sm:h-16 w-auto object-contain transition-all duration-500"
                   loading="lazy"
                 />
               </div>
@@ -305,20 +336,20 @@ import { siteConfig } from "../config";
           </div>
 
           <!-- Hackathon Winner (Mobile) -->
-          <div class="floating-logo mobile-logo col-span-2 flex justify-center" style="z-index: 10; animation-delay: 2.8s;">
+          <div class="floating-logo mobile-logo col-span-2 flex justify-center" style="z-index: 10; animation-delay: 3.5s;">
             <div class="group relative cursor-pointer" role="button" tabindex="0" aria-label="Hackathon Winner" onclick="document.getElementById('achievements')?.scrollIntoView({ behavior: 'smooth', block: 'start' })" onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); document.getElementById('achievements')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }">
         <div class="absolute inset-0 rounded-3xl blur-lg opacity-20 group-hover:opacity-35 transition-opacity duration-500"
           style={`background-color: ${siteConfig.accentColor}`}>
               </div>
-              <div class="relative bg-white/70 backdrop-blur-lg rounded-3xl p-6 border shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-110 hover:-translate-y-2 flex items-center justify-center"
+              <div class="relative bg-white/70 backdrop-blur-lg rounded-2xl p-4 border shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-105 hover:-translate-y-1 flex items-center justify-center"
                    style={`border-color: ${siteConfig.accentColor}40; box-shadow: 0 10px 30px ${siteConfig.accentColor}1E, 0 6px 15px ${siteConfig.accentColor}0F`}>
-                <div class="h-16 sm:h-18 w-auto flex items-center justify-center">
+                <div class="h-12 sm:h-14 w-auto flex items-center justify-center">
                   <div class="text-center">
-        <div class="hack-number text-2xl sm:text-3xl font-extrabold leading-none tracking-tight bg-clip-text text-transparent drop-shadow transform transition-all duration-300"
+        <div class="hack-number text-xl sm:text-2xl font-extrabold leading-none tracking-tight bg-clip-text text-transparent drop-shadow transform transition-all duration-300"
           style={`background-image: linear-gradient(90deg, ${siteConfig.accentColor}, #7c3aed); text-shadow: 0 4px 12px ${siteConfig.accentColor}2a; filter: drop-shadow(0 4px 12px ${siteConfig.accentColor}33);`}>2</div>
                     <div class="hack-sub mt-1">
-                      <div class="text-base sm:text-lg font-semibold tracking-wide text-gray-800">Hackathon</div>
-          <div class="winner-text text-sm text-gray-600 mt-0 font-semibold bg-clip-text text-transparent whitespace-nowrap">2 Awards</div>
+                      <div class="text-sm sm:text-base font-semibold tracking-wide text-gray-800">Hackathon</div>
+          <div class="winner-text text-xs text-gray-600 mt-0 font-semibold bg-clip-text text-transparent whitespace-nowrap">2 Awards</div>
                     </div>
                   </div>
                 </div>
@@ -353,18 +384,18 @@ import { siteConfig } from "../config";
           <div class="flex items-center gap-6 sm:gap-8 px-6 sm:px-8 py-4 bg-white/20 backdrop-blur-2xl rounded-2xl border border-white/30 shadow-2xl hover:shadow-3xl transition-all duration-500 hover:scale-105 group">
             <div class="flex items-center gap-3">
               <div class="w-3 h-8 bg-gradient-to-t from-emerald-400 via-emerald-500 to-emerald-600 rounded-full shadow-lg group-hover:shadow-emerald-300/50 transition-shadow duration-300"></div>
-              <span class="text-sm sm:text-base font-semibold text-gray-800 group-hover:text-gray-900 transition-colors duration-300">4 Global companies</span>
+              <span class="text-sm sm:text-base font-semibold text-gray-800 group-hover:text-gray-900 transition-colors duration-300">5 Industry Domains</span>
             </div>
             <div class="w-px h-6 bg-gradient-to-b from-transparent via-gray-400/60 to-transparent"></div>
             <div class="flex items-center gap-3">
               <div class="w-3 h-8 bg-gradient-to-t from-blue-400 via-blue-500 to-blue-600 rounded-full shadow-lg group-hover:shadow-blue-300/50 transition-shadow duration-300"></div>
-              <span class="text-sm sm:text-base font-semibold text-gray-800 group-hover:text-gray-900 transition-colors duration-300">5+ years of experience</span>
+              <span class="text-sm sm:text-base font-semibold text-gray-800 group-hover:text-gray-900 transition-colors duration-300">6+ Years Experience</span>
             </div>
             <div class="w-px h-6 bg-gradient-to-b from-transparent via-gray-400/60 to-transparent"></div>
             <div class="flex items-center gap-3">
               <div class="w-3 h-8 rounded-full shadow-lg transition-shadow duration-300 group-hover:shadow-purple-300/50" 
                    style="background: linear-gradient(to top, #8b5cf6, #a855f7, #c084fc)"></div>
-              <span class="text-sm sm:text-base font-semibold text-gray-800 group-hover:text-gray-900 transition-colors duration-300">Tech Leadership</span>
+              <span class="text-sm sm:text-base font-semibold text-gray-800 group-hover:text-gray-900 transition-colors duration-300">3 Global Players</span>
             </div>
           </div>
         </div>
@@ -489,6 +520,11 @@ import { siteConfig } from "../config";
       transition: all 0.3s ease;
     }
 
+    .floating-logo:hover,
+    .floating-logo:focus-within {
+      z-index: 100 !important;
+    }
+
     .floating-logo:nth-child(2) {
       animation: flyingLogoB 10s ease-in-out infinite;
     }
@@ -540,82 +576,28 @@ import { siteConfig } from "../config";
 
 <script>
   function scrollToExperience(companyId: string) {
-    if (companyId === 'porsche-informatik') {
-      // Scroll to achievements section for Porsche
-      document.getElementById('achievements')?.scrollIntoView({ 
-        behavior: 'smooth',
-        block: 'start'
-      });
-      return;
-    }
+    const companyNames: Record<string, string> = {
+      audi: "AUDI AG",
+      "fraunhofer-iese": "Fraunhofer IESE",
+      "fraunhofer-iee": "Fraunhofer IEE",
+      greenable: "Greenable GmbH",
+      "brac-it": "BRAC IT",
+      "porsche-informatik": "Porsche Informatik GmbH",
+    };
+    const companyName = companyNames[companyId];
+    if (!companyName) return;
 
-    // Scroll to experience section for other companies
-    document.getElementById('experience')?.scrollIntoView({ 
-      behavior: 'smooth',
-      block: 'start'
+    const tab = Array.from(
+      document.querySelectorAll<HTMLButtonElement>("#experience-timeline [data-experience-company]"),
+    ).find((candidate) => candidate.dataset.experienceCompany === companyName);
+    if (!tab) return;
+
+    document.getElementById("experience")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
     });
-
-    // Wait for scroll to complete, then highlight the company
-    setTimeout(() => {
-      // Remove any existing highlights by resetting styles
-      document.querySelectorAll('#experience .bg-white').forEach(el => {
-        const htmlEl = el as HTMLElement;
-        htmlEl.style.removeProperty('box-shadow');
-        htmlEl.style.removeProperty('border-color');
-        htmlEl.style.removeProperty('transform');
-        htmlEl.style.removeProperty('transition');
-      });
-
-      // Find and highlight the specific company experience card
-      const experienceCards = document.querySelectorAll('#experience .bg-white');
-      const companyNames: Record<string, string> = {
-        'fraunhofer-iee': 'Fraunhofer IEE',
-        'greenable': 'Greenable GmbH',
-        'brac-it': 'Brac IT',
-        'porsche-informatik': 'Porsche Informatik'
-      };
-
-      // Company-specific highlight colors
-      const highlightColors: Record<string, { color: string, rgba: string }> = {
-        'fraunhofer-iee': { color: '#619E7E', rgba: '97, 158, 126' },
-        'greenable': { color: '#56863F', rgba: '86, 134, 63' },
-        'brac-it': { color: '#0A2D59', rgba: '10, 45, 89' },
-        'porsche-informatik': { color: '#094882', rgba: '9, 72, 130' }
-      };
-
-      experienceCards.forEach(card => {
-        // Look for the company name in the h3 element
-        const companyElement = card.querySelector('h3');
-        if (companyElement && companyElement.textContent?.trim() === companyNames[companyId]) {
-          const highlightColor = highlightColors[companyId];
-          const htmlCard = card as HTMLElement;
-          
-          // Apply company-specific highlight styling with !important to override
-          htmlCard.style.cssText += `
-            box-shadow: 0 0 0 4px rgba(${highlightColor.rgba}, 0.4), 0 0 25px rgba(${highlightColor.rgba}, 0.3), 0 15px 35px rgba(${highlightColor.rgba}, 0.15) !important;
-            border-color: ${highlightColor.color} !important;
-            transform: scale(1.03) !important;
-            transition: all 0.3s ease !important;
-          `;
-          
-          // Scroll the specific card into view for better positioning
-          setTimeout(() => {
-            card.scrollIntoView({ 
-              behavior: 'smooth',
-              block: 'center'
-            });
-          }, 200);
-          
-          // Remove highlight after 4 seconds
-          setTimeout(() => {
-            htmlCard.style.removeProperty('box-shadow');
-            htmlCard.style.removeProperty('border-color');
-            htmlCard.style.removeProperty('transform');
-            htmlCard.style.removeProperty('transition');
-          }, 4000);
-        }
-      });
-    }, 800);
+    tab.click();
+    tab.focus({ preventScroll: true });
   }
 
   // Make function globally available

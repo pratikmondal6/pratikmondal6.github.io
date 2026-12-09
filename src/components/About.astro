@@ -3,20 +3,11 @@ import { siteConfig } from "../config";
 
 // Extract key highlights from the about text
 const highlights = [
-  { icon: "⚡", text: "5+ Years Experience", subtext: "More than 3 years in Germany" },
+  { icon: "⚡", text: "6+ Years Experience", subtext: "More than 3 years in Germany" },
   { icon: "🏆", text: "2 Hackathon Awards", subtext: "Including 2nd Place in 2025" }
 ];
 
-const story = [
-  {
-    text: "I'm a Software Engineer with 5+ years of professional experience, focused on Java backend development and DevOps. I work mainly with Java, Spring Boot, microservices, Docker, Kubernetes, CI/CD, Linux, and distributed systems.",
-    emphasis: ["Software Engineer", "5+ years of professional experience", "Java backend development", "DevOps", "Java", "Spring Boot", "microservices", "Docker", "Kubernetes", "CI/CD", "Linux", "distributed systems"]
-  },
-  {
-    text: "My experience spans enterprise software and production systems, with additional work in automotive software and simulation. I also served as Project Manager on a Porsche Informatik capstone collaboration. My main interests are backend engineering, DevOps, distributed systems, and reliable production software.",
-    emphasis: ["enterprise software", "production systems", "automotive software", "simulation", "Project Manager", "Porsche Informatik capstone collaboration", "backend engineering", "DevOps", "distributed systems", "reliable production software"]
-  }
-];
+const story = siteConfig.aboutStory;
 ---
 
 <section id="about" class="p-8 sm:p-12 md:p-16 lg:p-24 bg-white relative overflow-hidden">
@@ -88,10 +79,12 @@ const story = [
 </section>
 
 <script>
+  const words = (text: string) => text.trim().split(/\s+/);
   const storyRoot = document.querySelector('#about-story');
   if (storyRoot) {
     const steps = [...storyRoot.querySelectorAll('.story-step')];
     const dots = [...document.querySelectorAll('.story-dot')];
+    steps.slice(1).forEach((step) => step.classList.add('is-pending'));
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let timer;
     let running = true;
@@ -109,6 +102,7 @@ const story = [
       (text.dataset.emphasis || '').split('|').filter(Boolean).forEach((phrase) => {
         text.innerHTML = text.innerHTML.replace(phrase, `<strong>${phrase}</strong>`);
       });
+      steps[stepIndex].classList.remove('is-pending');
       steps[stepIndex].classList.add('is-visible'); dots[stepIndex].classList.add('is-active');
       if (wordIndex + 1 < allWords.length) timer = setTimeout(() => reveal(stepIndex, wordIndex + 1), reduceMotion ? 0 : 72);
       else timer = setTimeout(() => reveal(stepIndex + 1, 0), reduceMotion ? 0 : 700);
@@ -120,11 +114,12 @@ const story = [
 
 <style>
   .story-step { opacity: 1; transition: opacity 300ms ease; }
+  .story-step.is-pending { opacity: 0; }
   .story-step.is-visible { opacity: 1; }
   .story-text strong { font-weight: 800; color: #111827; }
   .story-text span { animation: wordIn 260ms ease both; }
   .story-dot { width: 0.5rem; height: 0.5rem; border-radius: 999px; background: #d1d5db; transition: all 300ms ease; }
-  .story-dot.is-active { width: 1.5rem; background: var(--accent-color, #1d4ed8); }
+  .story-dot.is-active { width: 1.5rem; background: #cbd5e1; }
   @keyframes wordIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
   @media (prefers-reduced-motion: reduce) { .story-step, .story-dot, .story-text span { transition: none; animation: none; } }
 </style>
