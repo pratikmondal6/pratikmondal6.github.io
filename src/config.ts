@@ -1,10 +1,14 @@
 const aboutStory = [
   {
-    text: "I'm a Software Engineer with 6+ years of experience across automotive, energy, sustainability, research, and enterprise IT. My professional journey includes engineering roles at Fraunhofer IEE and IESE, as well as my current internship at AUDI AG. My technical background combines Java backend development, DevOps, and automotive software, with a current focus on connectivity and observability.",
+    text: "I'm a Software Engineer with 6+ years of experience across automotive, energy, sustainability, research, and enterprise IT. My professional journey includes engineering roles at Fraunhofer IEE and IESE, as well as my current internship at AUDI AG.",
     emphasis: [
       "6+ years of experience",
       "AUDI AG",
     ],
+  },
+  {
+    text: "My technical background combines Java backend development, DevOps, and automotive software, with a current focus on connectivity and observability.",
+    emphasis: [],
   },
 ];
 
